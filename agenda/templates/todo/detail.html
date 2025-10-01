@@ -1,0 +1,26 @@
+{% extends 'layout/base.html' %}
+{% block 'title' %} Ver Tarea {{todo.title}} {% endblock   %}
+
+{% block 'content' %}
+    <div class= 'card m-5'>
+        <div class="card-header">
+            <h3>Detalles de la Tarea</h3>
+        </div>
+        <div class="card-body">
+            <p><strong>Título:</strong> {{ todo.title }}</p>
+            <p><strong>Descripción:</strong> {{ todo.description }}</p>
+            <p><strong>Fecha de Creación:</strong> {{ todo.date }}</p>
+            <p><strong>Fecha de Terminación:</strong> {{ todo.due_date }}</p>
+            <p><strong>Prioridad:</strong> {{ todo.estimated_end }}</p>
+        </div>
+        <div class="card-footer text-center">
+            <a href="{% url "todo" %}" class="btn btn-secondary">Volver a la Lista</a>
+        </div>
+
+
+    </div>
+
+
+
+  
+{% endblock %}

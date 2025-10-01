@@ -1,0 +1,35 @@
+{% extends "layout/base.html" %}
+
+{% block 'title' %} Crear Contacto {% endblock   %}
+
+{% block 'content' %}
+
+<div class="text-center mb-3">
+    
+</div>
+<h1 class = "text-center">Crear Contacto</h1>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div class= 'container my-4'>
+
+    <form action="{% url "contact_create" %}" method="POST">
+        {% csrf_token %}
+        {{form}}
+        <div class='text-center py-4'>
+            <button type="submit" class='btn btn-warning'> Crear</button>
+            <a href="{% url "contact" %}" class="btn btn-primary">Regresar</a>
+        </div>
+        
+    </form>
+    
+</div>
+
+{% endblock  %}

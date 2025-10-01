@@ -1,0 +1,35 @@
+{% extends "layout/base.html" %}
+
+{% block 'title' %} Ver contacto {{contact.name}} {% endblock   %}
+
+{% block 'content' %}
+
+<div class="text-center mb-3">
+    <a href="{% url "contact" %}" class="btn btn-primary">Ver Todos</a>
+    <a href="#" class="btn btn-success">Agregar Nuevo Contacto</a>
+</div>
+
+<div class="container my-5">
+  <div class="card shadow mx-auto" style="max-width: 600px;">
+    <div class="card-header bg-primary text-white text-center">
+      <h4>Detalles de Contacto</h4>
+    </div>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item"><strong>Nombre:</strong> {{ contact.name }}</li>
+      <li class="list-group-item"><strong>Apellido:</strong> {{ contact.last_name }}</li>
+      <li class="list-group-item"><strong>Teléfono:</strong> {{ contact.phone }}</li>
+      <li class="list-group-item"><strong>Móvil:</strong> {{ contact.mobile }}</li>
+      <li class="list-group-item"><strong>Empresa:</strong> {{ contact.company }}</li>
+      <li class="list-group-item"><strong>Fecha:</strong> {{ contact.date }}</li>
+      <li class="list-group-item"><strong>Notas:</strong> {{ contact.notes }}</li>
+    </ul>
+  </div>
+</div>
+
+
+<div class="text-center mb-4">
+    <a class="btn btn-sm btn-info" href="{% url "contact" %}">Volver</a>
+</div>
+
+
+{% endblock  %}
